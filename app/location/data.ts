@@ -1,12 +1,12 @@
 /** Prénom affiché dans « Bonjour, … » (à remplacer par l'utilisateur connecté). */
 export const USER_NAME = "Diego";
- 
+
 /** 249605 -> "249 605€" (formatage déterministe, identique serveur/navigateur). */
 export const eur = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f")}€`;
- 
+
 /* ------------------------------ KPI ------------------------------ */
 export interface Kpi { id: string; label: string; value: string; note: string; tone: "green" | "red" }
- 
+
 export const KPIS: Kpi[] = [
   { id: "biens", label: "Biens", value: "38", note: "31 occupé(s)", tone: "green" },
   { id: "baux", label: "Baux actifs", value: "31", note: "24 locataire(s)", tone: "green" },
@@ -14,22 +14,22 @@ export const KPIS: Kpi[] = [
   { id: "aencaisser", label: "À encaisser", value: eur(0), note: "0 loyer(s) à venir", tone: "green" },
   { id: "impayes", label: "Impayés", value: eur(19295), note: "22 loyer(s) en retard", tone: "red" },
 ];
- 
+
 /* --------------------------- Échéances --------------------------- */
 export type EventType = "encaisser" | "retard" | "revision" | "travaux" | "tache";
- 
+
 export const TYPE_ORDER: EventType[] = ["encaisser", "retard", "revision", "travaux", "tache"];
- 
+
 export const EVENT_TYPES: Record<EventType, { label: string; color: string }> = {
-  encaisser: { label: "Loyer à encaisser", color: "#1f3d2e" },
-  retard: { label: "Loyer en retard", color: "#c8383b" },
-  revision: { label: "Révision des loyers", color: "#7b5cc4" },
-  travaux: { label: "Travaux", color: "#e08a2e" },
-  tache: { label: "Tâche", color: "#3b6fd8" },
+  encaisser: { label: "Loyer à encaisser", color: "#1f2423" },
+  retard: { label: "Loyer en retard", color: "#dc2626" },
+  revision: { label: "Révision des loyers", color: "#8b5cf6" },
+  travaux: { label: "Travaux", color: "#f59e0b" },
+  tache: { label: "Tâche", color: "#3b82f6" },
 };
- 
+
 export interface CalEvent { date: Date; type: EventType; title: string; property: string }
- 
+
 /** Échéances de démonstration : elles se répètent chaque mois, au même jour. */
 const RECURRING: { day: number; type: EventType; title: string; property: string }[] = [
   { day: 1, type: "tache", title: "Quittances à envoyer", property: "IX - Appartement 05" },
@@ -43,12 +43,12 @@ const RECURRING: { day: number; type: EventType; title: string; property: string
   { day: 28, type: "revision", title: "Révision annuelle du loyer", property: "IX - Appartement 04" },
   { day: 30, type: "tache", title: "Régularisation des charges", property: "IX - Appartement 03" },
 ];
- 
+
 /** Remplacez cette fonction par un appel à votre API (échéances d'un jour donné). */
 export function eventsOn(d: Date): CalEvent[] {
   return RECURRING.filter((e) => e.day === d.getDate()).map((e) => ({ ...e, date: d }));
 }
- 
+
 /* ----------------------------- Biens ----------------------------- */
 export interface Bien {
   id: number;
@@ -59,7 +59,7 @@ export interface Bien {
   lat: number;
   lng: number;
 }
- 
+
 export const BIENS: Bien[] = [
   { id: 1, name: "IX - Appartement 02", city: "Ixelles", status: "occupe", rent: 765, lat: 50.8333, lng: 4.3667 },
   { id: 2, name: "IX - Appartement 03", city: "Ixelles", status: "occupe", rent: 880, lat: 50.8368, lng: 4.3721 },
@@ -71,4 +71,3 @@ export const BIENS: Bien[] = [
   { id: 8, name: "RO - Appartement 01", city: "Rouen", status: "vacant", rent: 690, lat: 49.4432, lng: 1.0993 },
   { id: 9, name: "BR - Maison 01", city: "Bruges", status: "occupe", rent: 1250, lat: 51.2093, lng: 3.2247 },
 ];
- 

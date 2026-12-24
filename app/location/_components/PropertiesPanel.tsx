@@ -19,8 +19,8 @@ export default function PropertiesPanel() {
 
       <PropertiesMap />
       <ul className={styles.legend}>
-        <li><i style={{ background: "#2f9e5f" }} />Loué</li>
-        <li><i style={{ background: "#e08a2e" }} />Vacant</li>
+        <li><i style={{ background: "#3dc9b0" }} />Loué</li>
+        <li><i style={{ background: "#f59e0b" }} />Vacant</li>
       </ul>
 
       <div className={styles.tableWrap}>

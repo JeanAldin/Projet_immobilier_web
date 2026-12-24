@@ -7,7 +7,7 @@ import "leaflet/dist/leaflet.css";
 import styles from "../location.module.css";
 import { BIENS, type Bien } from "../data";
 
-const COLORS: Record<Bien["status"], string> = { occupe: "#2f9e5f", vacant: "#e08a2e" };
+const COLORS: Record<Bien["status"], string> = { occupe: "#3dc9b0", vacant: "#f59e0b" };
 
 const icon = (status: Bien["status"]) =>
   L.divIcon({
@@ -30,8 +30,8 @@ export default function PropertiesMap() {
   return (
     <MapContainer center={[50.2, 3.5]} zoom={6} scrollWheelZoom={false} className={styles.map}>
       <TileLayer
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        attribution="&copy; OpenStreetMap &copy; CARTO"
       />
       {BIENS.map((b) => (
         <Marker key={b.id} position={[b.lat, b.lng]} icon={icon(b.status)}>
