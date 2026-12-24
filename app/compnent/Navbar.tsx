@@ -5,8 +5,8 @@ import { Home, LayoutDashboard, LogOut, MapPin } from "lucide-react";
 
 /** Modifiez ici les liens de navigation. */
 const LINKS = [
-  { id: "accueil", label: "Accueil", href: "/accueil", Icon: Home },
-  { id: "location", label: "Location", href: "/", Icon: MapPin },
+  { id: "accueil", label: "Accueil", href: "/", Icon: Home },
+  { id: "location", label: "Location", href: "/location", Icon: MapPin },
   { id: "dashboard", label: "Dashboard", href: "/dashboard", Icon: LayoutDashboard },
 ] as const;
 

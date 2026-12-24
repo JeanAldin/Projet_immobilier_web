@@ -1,0 +1,84 @@
+/* Styles de la page Location (module CSS : n'affecte pas globals.css) */
+
+.page {
+  --g: #2f7d4f; --g-d: #1f5a38; --g-l: #e8f3ec;
+  --red: #c8383b; --orange: #e08a2e; --orange-l: #fdf1e2;
+  --ink: #1c2420; --muted: #78837d; --line: #e1e7e3;
+  max-width: 1320px; margin: 0 auto; padding: 22px clamp(16px, 3vw, 32px) 48px; color: var(--ink);
+}
+.page button:focus-visible, .page a:focus-visible { outline: 2px solid var(--g); outline-offset: 2px; }
+
+.hello { font-family: var(--font-serif), Georgia, serif; font-size: 26px; font-weight: 600; color: var(--g-d); letter-spacing: -.01em; margin-bottom: 18px; }
+
+/* ---- KPI ---- */
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.kpi { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--g); border-radius: 10px; padding: 14px 16px; }
+.kpiRed { border-left-color: var(--red); }
+.kpiLabel { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.kpiValue { margin-top: 6px; font-size: 26px; font-weight: 700; line-height: 1.1; color: var(--g-d); }
+.kpiRed .kpiValue { color: var(--red); }
+.kpiNote { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+
+/* ---- Colonnes / panneaux ---- */
+.cols { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.panelHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.panelTitle { display: flex; align-items: center; gap: 8px; font-family: var(--font-serif), Georgia, serif; font-size: 18px; font-weight: 600; color: var(--g-d); }
+.panelTitle svg { color: var(--g); }
+
+.btnOutline { padding: 6px 14px; border: 1px solid var(--g); border-radius: 999px; font-size: 12.5px; font-weight: 500; color: var(--g-d); background: #fff; cursor: pointer; transition: background .15s; }
+.btnOutline:hover { background: var(--g-l); }
+.iconBtn { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; color: var(--ink); }
+.iconBtn:hover { background: var(--g-l); }
+
+/* ---- Calendrier ---- */
+.calNav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.calMonth { min-width: 110px; text-align: center; font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; background: #fff; cursor: pointer; transition: opacity .15s; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; }
+.chipOff { opacity: .45; }
+
+.dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .05em; color: var(--muted); }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.day { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+.dayOut { color: #c3cac6; border-color: #eef1ef; }
+.num { display: grid; place-items: center; width: 26px; height: 26px; }
+.todayNum { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--g-d); color: #fff; font-weight: 600; }
+.dots { display: flex; gap: 3px; height: 6px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; }
+.calSkeleton { height: 380px; border-radius: 10px; background: linear-gradient(90deg, #f3f6f4, #fafbfa, #f3f6f4); }
+
+.sub { margin: 20px 0 10px; font-size: 14px; font-weight: 600; color: var(--g-d); }
+.event { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 12px 10px 14px; margin-bottom: 8px; border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 8px; }
+.event strong { font-size: 13.5px; font-weight: 600; }
+.event p { margin-top: 3px; font-size: 12px; color: var(--muted); }
+.empty { font-size: 13px; color: var(--muted); }
+
+/* ---- Mes biens ---- */
+.map { position: relative; z-index: 0; height: 230px; width: 100%; border-radius: 10px; overflow: hidden; background: #eceeed; font-family: inherit; }
+.mapLoading { height: 230px; border-radius: 10px; background: #eceeed; }
+.legend { display: flex; gap: 16px; margin: 10px 0 14px; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; border-radius: 50%; }
+
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.table td { padding: 13px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tableLink { color: var(--g); font-weight: 500; text-decoration: none; }
+.tableLink:hover { text-decoration: underline; }
+.rent { font-weight: 600; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.badgeOk { background: var(--g-l); color: var(--g-d); }
+.badgeWarn { background: var(--orange-l); color: #9a5a12; }
+
+/* ---- Responsive ---- */
+@media (max-width: 1180px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpiValue { font-size: 22px; }
+  .day { min-height: 42px; }
+  .event { flex-direction: column; align-items: flex-start; }
+}
