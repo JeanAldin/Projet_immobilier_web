@@ -42,17 +42,26 @@
 .chip i { width: 8px; height: 8px; border-radius: 50%; }
 .chipOff { opacity: .45; }
 
-.dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .05em; color: var(--muted); }
-.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-.day { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
-.dayOut { color: #c5cbc9; border-color: #f0f2f1; }
-.num { display: grid; place-items: center; width: 26px; height: 26px; }
-.todayNum { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--dark); color: #fff; font-weight: 600; }
+/* react-day-picker : aucun CSS de la librairie n'est importé, tout est défini ici */
+.rdp, .rdpMonths, .rdpMonth { width: 100%; }
+.rdpHidden { display: none; }
+.rdpGrid { table-layout: fixed; border-collapse: separate; border-spacing: 6px; width: calc(100% + 12px); margin: -6px; }
+.rdpWeekday { padding: 0 0 4px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .05em; color: var(--muted); }
+.rdpDay { padding: 0; }
+.dayButton { width: 100%; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: inherit; font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s, background .15s; }
+.dayButton:hover { border-color: #c4cbc9; }
+.dayButton:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+.rdpOutside .dayButton { color: #c5cbc9; border-color: #f0f2f1; }
+.rdpSelected .dayButton { border-color: var(--teal); background: var(--teal-l); }
+.num { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; }
+.rdpToday .num { background: var(--dark); color: #fff; font-weight: 600; }
 .dots { display: flex; gap: 3px; height: 6px; }
 .dots i { width: 6px; height: 6px; border-radius: 50%; }
 .calSkeleton { height: 380px; border-radius: 10px; background: linear-gradient(90deg, #f1f3f2, #f8f9f8, #f1f3f2); }
 
-.sub { margin: 20px 0 10px; font-size: 14px; font-weight: 600; }
+.subRow { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 10px; }
+.sub { font-size: 14px; font-weight: 600; }
+.linkBtn { background: none; border: 0; padding: 0; font-size: 12px; color: var(--teal-ink); text-decoration: underline; cursor: pointer; }
 .event { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 12px 10px 14px; margin-bottom: 8px; border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 10px; }
 .event strong { font-size: 13.5px; font-weight: 600; }
 .event p { margin-top: 3px; font-size: 12px; color: var(--muted); }
@@ -82,6 +91,6 @@
 @media (max-width: 640px) {
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpiValue { font-size: 22px; }
-  .day { min-height: 42px; }
+  .dayButton { min-height: 42px; }
   .event { flex-direction: column; align-items: flex-start; }
 }
