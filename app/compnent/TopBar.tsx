@@ -7,7 +7,7 @@ import Navbar from "./Navbar";
 import styles from "./TopBar.module.css";
 
 interface Props {
-  active: "accueil" | "location" | "dashboard";
+  active: "accueil" | "location" | "dashboard" | "ajouter";
   userName?: string;
 }
 

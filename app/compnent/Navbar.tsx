@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Home, LayoutDashboard, LogOut, MapPin } from "lucide-react";
+import { CirclePlus, Home, LayoutDashboard, LogOut, MapPin } from "lucide-react";
 
 /** Modifiez ici les liens de navigation. */
 const LINKS = [
   { id: "accueil", label: "Accueil", href: "/", Icon: Home },
   { id: "location", label: "Location", href: "/location", Icon: MapPin },
   { id: "dashboard", label: "Dashboard", href: "/dashboard", Icon: LayoutDashboard },
-  { id: "Ajout", label: "Ajout", href: "/dashboard", Icon: LayoutDashboard },
+  { id: "ajouter", label: "Ajouter", href: "/ajouter", Icon: CirclePlus },
 ] as const;
 
 interface Props {

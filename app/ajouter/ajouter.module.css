@@ -1,0 +1,104 @@
+/* Styles de la page « Ajouter un bien » (module CSS : n'affecte pas globals.css)
+   Même palette que les pages Location et Dashboard : fond gris clair, accent turquoise, texte sombre. */
+
+.shell { background: #f4f6f5; min-height: calc(100dvh - 55px); }
+
+.page {
+  --teal: #3dc9b0; --teal-ink: #0f7f6d; --teal-l: #e3f6f2;
+  --dark: #1f2423; --ink: #1f2423; --muted: #8b9290; --line: #e6e9e8; --soft: #f4f6f5; --red: #dc2626;
+  max-width: 880px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 32px) 48px; color: var(--ink);
+}
+.page button:focus-visible, .page a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.head { margin-bottom: 18px; }
+.head h1 { font-size: 28px; font-weight: 500; letter-spacing: -.01em; }
+.head p { margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(31, 36, 35, .05); overflow: hidden; }
+
+/* ---- Indicateur d'étapes ---- */
+.stepper { display: flex; align-items: center; margin: 0; padding: 18px 24px; list-style: none; border-bottom: 1px solid var(--line); }
+.stepItem { display: flex; align-items: center; flex: 1; min-width: 0; }
+.stepItem:last-child { flex: none; }
+.step { display: inline-flex; align-items: center; gap: 10px; padding: 0; font-size: 13px; color: var(--muted); }
+.step:not(:disabled) { cursor: pointer; }
+.stepNum { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #d9dedc; border-radius: 50%; background: #fff; font-size: 12px; font-weight: 600; flex: none; }
+.stepActive .step { color: var(--ink); font-weight: 600; }
+.stepActive .stepNum { background: var(--dark); border-color: var(--dark); color: #fff; }
+.stepDone .stepNum { background: var(--teal-l); border-color: var(--teal); color: var(--teal-ink); }
+.stepLine { flex: 1; height: 2px; margin: 0 14px; border-radius: 2px; background: var(--line); }
+.stepLineDone { background: var(--teal); }
+
+/* ---- Carrousel horizontal ---- */
+.viewport { overflow: hidden; transition: height .35s ease; }
+.track { display: flex; align-items: flex-start; transition: transform .45s cubic-bezier(.4, 0, .2, 1); }
+.panel { flex: 0 0 100%; min-width: 0; padding: 24px; }
+.panelTitle { font-size: 18px; font-weight: 600; }
+.panelSub { margin: 2px 0 20px; font-size: 13px; color: var(--muted); }
+
+/* ---- Champs ---- */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.full { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label, .label { font-size: 12.5px; font-weight: 500; }
+.input, .select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #d9dedc; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; }
+.input::placeholder { color: #b2b8b6; }
+.input:focus, .select:focus { outline: 2px solid var(--teal); outline-offset: 0; border-color: var(--teal); }
+.input:disabled { background: var(--soft); color: var(--muted); cursor: not-allowed; }
+.input[readonly] { background: var(--soft); }
+.input[aria-invalid="true"], .select[aria-invalid="true"] { border-color: var(--red); }
+.select { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b9290' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.error { font-size: 12px; color: var(--red); }
+.submitError { margin-top: 16px; padding: 10px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: 13px; }
+
+/* ---- Photos ---- */
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.photoWrap { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.photo { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1.5px dashed #c9cfcd; border-radius: 12px; background: var(--soft); color: var(--muted); font-size: 12px; text-align: center; cursor: pointer; overflow: hidden; transition: border-color .15s; }
+.photo:hover { border-color: var(--teal); }
+.photo:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
+.photoInvalid { border-color: var(--red); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photoEmpty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; }
+.photoEmpty small { font-size: 10.5px; color: #b2b8b6; }
+.photoRemove { position: absolute; top: 6px; right: 6px; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(31, 36, 35, .8); color: #fff; cursor: pointer; }
+.photoRemove:hover { background: var(--dark); }
+
+/* ---- Carte et coordonnées ---- */
+.mapBox { position: relative; height: 300px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.map { position: absolute; inset: 0; z-index: 0; background: #eceeed; font-family: inherit; }
+.map:global(.leaflet-grab) { cursor: crosshair; }
+.mapLoading { position: absolute; inset: 0; background: #eceeed; }
+.coords { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-top: 4px; }
+
+/* ---- Boutons ---- */
+.actions { display: flex; align-items: center; gap: 10px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 20px; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background .15s; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btnPrimary { margin-left: auto; background: var(--dark); color: #fff; }
+.btnPrimary:hover:not(:disabled) { background: #000; }
+.btnGhost { border: 1px solid #d9dedc; background: #fff; color: var(--ink); }
+.btnGhost:hover:not(:disabled) { background: var(--soft); }
+
+/* ---- Confirmation ---- */
+.success { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 48px 24px; text-align: center; }
+.success h2 { font-size: 20px; font-weight: 600; }
+.success p { max-width: 420px; font-size: 14px; color: var(--muted); }
+.successIcon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 8px; border-radius: 50%; background: var(--teal-l); color: var(--teal-ink); }
+.successActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.successActions .btnPrimary { margin-left: 0; }
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .stepLabel { display: none; }
+  .stepActive .stepLabel { display: inline; }
+  .stepper { padding: 14px 16px; }
+  .stepLine { margin: 0 8px; }
+  .panel { padding: 18px 16px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .photos { gap: 8px; }
+  .coords { grid-template-columns: 1fr 1fr; }
+  .coords .btn { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .viewport, .track { transition: none; } }
