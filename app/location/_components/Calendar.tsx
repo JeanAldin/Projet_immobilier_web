@@ -77,11 +77,11 @@ export default function Calendar() {
   const upcoming = useMemo<CalEvent[]>(() => {
     if (!today) return [];
     const out: CalEvent[] = [];
-    for (let i = 0; i < 60 && out.length < 4; i++) {
+    for (let i = 0; i < 90 && out.length < 12; i++) {
       const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
       for (const e of eventsOn(d)) if (visible.includes(e.type)) out.push(e);
     }
-    return out.slice(0, 4);
+    return out.slice(0, 12);
   }, [today, visible]);
 
   const list = useMemo<CalEvent[]>(
@@ -177,6 +177,7 @@ export default function Calendar() {
             )}
           </div>
           {list.length === 0 && <p className={styles.empty}>Aucune échéance.</p>}
+          <div className={styles.eventList}>
           {list.map((e) => (
             <article
               key={`${e.date.getTime()}-${e.title}`}
@@ -190,6 +191,7 @@ export default function Calendar() {
               <button type="button" className={styles.btnOutline}>Voir</button>
             </article>
           ))}
+          </div>
         </>
       )}
     </section>

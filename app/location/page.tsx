@@ -15,9 +15,7 @@ export default function LocationPage() {
       <TopBar active="location" userName={USER_NAME} />
       <div className={styles.shell}>
       <main className={styles.page}>
-        <h1 className={styles.hello}>
-          Bonjour, {USER_NAME} <span aria-hidden>👋</span>
-        </h1>
+         
         <Kpis />
         <div className={styles.cols}>
           <Calendar />

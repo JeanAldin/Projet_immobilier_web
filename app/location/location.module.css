@@ -1,4 +1,4 @@
-/* Styles de la page Location (module CSS : n'affecte pas globals.css)
+ /* Styles de la page Location (module CSS : n'affecte pas globals.css)
    Palette identique à la page de recherche : fond gris clair, accent turquoise, texte sombre. */
 
 .shell { background: #f4f6f5; min-height: calc(100dvh - 55px); }
@@ -62,9 +62,12 @@
 .subRow { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 10px; }
 .sub { font-size: 14px; font-weight: 600; }
 .linkBtn { background: none; border: 0; padding: 0; font-size: 12px; color: var(--teal-ink); text-decoration: underline; cursor: pointer; }
-.event { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 12px 10px 14px; margin-bottom: 8px; border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 10px; }
-.event strong { font-size: 13.5px; font-weight: 600; }
-.event p { margin-top: 3px; font-size: 12px; color: var(--muted); }
+/* Liste des échéances : 3 lignes visibles, le reste défile verticalement */
+.eventList { --event-h: 62px; --event-gap: 8px; display: flex; flex-direction: column; gap: var(--event-gap); max-height: calc(3 * var(--event-h) + 2 * var(--event-gap)); overflow-y: auto; padding-right: 4px; scrollbar-width: thin; scrollbar-color: #cfd5d3 transparent; }
+.event { flex: none; height: var(--event-h); display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 0 12px 0 14px; border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 10px; }
+.event > div { min-width: 0; }
+.event strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 600; }
+.event p { margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted); }
 .empty { font-size: 13px; color: var(--muted); }
 
 /* ---- Mes biens ---- */
@@ -74,10 +77,11 @@
 .legend li { display: flex; align-items: center; gap: 6px; }
 .legend i { width: 8px; height: 8px; border-radius: 50%; }
 
-.tableWrap { overflow-x: auto; }
-.table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.table th { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.table td { padding: 13px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+/* Tableau : 5 lignes visibles, le reste défile verticalement (en-tête fixe) */
+.tableWrap { --th-h: 34px; --row-h: 46px; max-height: calc(var(--th-h) + 5 * var(--row-h)); overflow: auto; scrollbar-width: thin; scrollbar-color: #cfd5d3 transparent; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.table th { position: sticky; top: 0; z-index: 1; height: var(--th-h); padding: 0 6px; background: #fff; text-align: left; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.table td { height: var(--row-h); padding: 0 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tableLink { color: var(--teal-ink); font-weight: 500; text-decoration: none; }
 .tableLink:hover { text-decoration: underline; }
 .rent { font-weight: 600; }
@@ -92,5 +96,6 @@
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpiValue { font-size: 22px; }
   .dayButton { min-height: 42px; }
-  .event { flex-direction: column; align-items: flex-start; }
+  .eventList { --event-h: 92px; }
+  .event { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; }
 }

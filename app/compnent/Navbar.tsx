@@ -8,6 +8,7 @@ const LINKS = [
   { id: "accueil", label: "Accueil", href: "/", Icon: Home },
   { id: "location", label: "Location", href: "/location", Icon: MapPin },
   { id: "dashboard", label: "Dashboard", href: "/dashboard", Icon: LayoutDashboard },
+  { id: "Ajout", label: "Ajout", href: "/dashboard", Icon: LayoutDashboard },
 ] as const;
 
 interface Props {
