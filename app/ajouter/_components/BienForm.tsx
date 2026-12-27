@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, Save, Trash2 } from "lucide-react";
 import styles from "../ajouter.module.css";
 import { createBien } from "../api";
- import { SERVICES , STEPS, STEP_FIELDS, TYPES, initialValues, toFormData, validateStep, type Errors, type Values } from "../form";
+import { SERVICES , STEPS, STEP_FIELDS, TYPES, initialValues, toFormData, validateStep, type Errors, type Values } from "../form";
 import PhotoField from "./PhotoField";
 
 const PickMap = dynamic(() => import("./PickMap"), {

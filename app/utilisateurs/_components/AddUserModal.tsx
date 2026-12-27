@@ -5,6 +5,9 @@ import { X } from "lucide-react";
 import styles from "../utilisateurs.module.css";
 import { createUser } from "../api";
 import { STATUS_LABEL, digits, type Status, type User } from "../data";
+import PasswordInput from "./PasswordInput";
+
+const MIN_PASSWORD = 8;
 
 interface Props {
   open: boolean;
@@ -13,7 +16,7 @@ interface Props {
   onAdded: (user: User) => void;
 }
 
-type Errors = Partial<Record<"name" | "tel" | "status", string>>;
+type Errors = Partial<Record<"name" | "tel" | "status" | "password" | "confirm", string>>;
 
 export default function AddUserModal({ open, existingPhones, onClose, onAdded }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -21,6 +24,9 @@ export default function AddUserModal({ open, existingPhones, onClose, onAdded }:
   const [name, setName] = useState("");
   const [tel, setTel] = useState("");
   const [status, setStatus] = useState<Status>("user"); // « User » par défaut : le droit le plus limité
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [formKey, setFormKey] = useState(0); // remet les champs mot de passe à « masqué » à chaque fermeture
   const [errors, setErrors] = useState<Errors>({});
   const [saving, setSaving] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -41,6 +47,9 @@ export default function AddUserModal({ open, existingPhones, onClose, onAdded }:
     setName("");
     setTel("");
     setStatus("user");
+    setPassword("");
+    setConfirm("");
+    setFormKey((k) => k + 1);
     setErrors({});
     setSubmitError("");
   };
@@ -58,6 +67,9 @@ export default function AddUserModal({ open, existingPhones, onClose, onAdded }:
     if (d.length < 8 || d.length > 15) e.tel = "Numéro de téléphone invalide.";
     else if (existingPhones.includes(d)) e.tel = "Ce numéro est déjà utilisé.";
     if (status !== "admin" && status !== "user") e.status = "Choisissez un statut.";
+    if (password.length < MIN_PASSWORD) e.password = `Le mot de passe doit contenir au moins ${MIN_PASSWORD} caractères.`;
+    if (confirm === "") e.confirm = "Retapez le mot de passe.";
+    else if (confirm !== password) e.confirm = "Les mots de passe ne correspondent pas.";
     return e;
   };
 
@@ -72,7 +84,7 @@ export default function AddUserModal({ open, existingPhones, onClose, onAdded }:
     setSubmitError("");
     setSaving(true);
     try {
-      const created = await createUser({ name: name.trim().replace(/\s+/g, " "), tel: tel.trim(), status });
+      const created = await createUser({ name: name.trim().replace(/\s+/g, " "), tel: tel.trim(), status, password });
       onAdded(created);
       onClose();
     } catch {
@@ -150,6 +162,24 @@ export default function AddUserModal({ open, existingPhones, onClose, onAdded }:
           </select>
           {err("status")}
         </div>
+
+        <PasswordInput
+          key={`pw-${formKey}`}
+          id="user-password"
+          label="Mot de passe"
+          hint={`${MIN_PASSWORD} caractères minimum.`}
+          value={password}
+          error={errors.password}
+          onChange={(v) => { setPassword(v); setErrors((x) => ({ ...x, password: undefined, confirm: undefined })); }}
+        />
+        <PasswordInput
+          key={`pw2-${formKey}`}
+          id="user-confirm"
+          label="Retapez le mot de passe"
+          value={confirm}
+          error={errors.confirm}
+          onChange={(v) => { setConfirm(v); setErrors((x) => ({ ...x, confirm: undefined })); }}
+        />
 
         {submitError && <p className={styles.submitError} role="alert">{submitError}</p>}
 

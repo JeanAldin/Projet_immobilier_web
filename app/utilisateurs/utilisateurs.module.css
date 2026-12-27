@@ -47,7 +47,8 @@
 .iconBtn:hover:not(:disabled) { background: var(--soft); }
 
 /* ---- Fenêtre modale (élément <dialog> natif) ---- */
-.dialog { width: min(440px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgba(31, 36, 35, .3); }
+/* margin: auto centre le modal : le « * { margin: 0 } » de globals.css supprimait la marge automatique du <dialog> */
+.dialog { margin: auto; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgba(31, 36, 35, .3); }
 .dialog::backdrop { background: rgba(31, 36, 35, .45); }
 .dialogBody { display: flex; flex-direction: column; gap: 16px; padding: 22px; }
 .dialogHead { display: flex; justify-content: space-between; align-items: center; }
@@ -62,6 +63,11 @@
 .input:focus, .select:focus { outline: 2px solid var(--teal); outline-offset: 0; border-color: var(--teal); }
 .input[aria-invalid="true"], .select[aria-invalid="true"] { border-color: var(--red); }
 .select { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b9290' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.hint { font-size: 12px; color: var(--muted); }
+.pwdWrap { position: relative; }
+.pwdWrap .input { padding-right: 44px; }
+.pwdToggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--muted); cursor: pointer; }
+.pwdToggle:hover { background: var(--soft); color: var(--ink); }
 .error { font-size: 12px; color: var(--red); }
 .submitError { padding: 10px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: 13px; }
 
