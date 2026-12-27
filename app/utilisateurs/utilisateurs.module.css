@@ -1,0 +1,70 @@
+/* Styles de la page Utilisateurs (module CSS : n'affecte pas globals.css)
+   Même palette que les pages Location, Dashboard et Ajouter : fond gris clair, accent turquoise, texte sombre. */
+
+.shell { background: #f4f6f5; min-height: calc(100dvh - 55px); }
+
+.page {
+  --teal: #3dc9b0; --teal-ink: #0f7f6d; --teal-l: #e3f6f2;
+  --dark: #1f2423; --ink: #1f2423; --muted: #8b9290; --line: #e6e9e8; --soft: #f4f6f5; --red: #dc2626;
+  max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 32px) 48px; color: var(--ink);
+}
+.page button:focus-visible, .page a:focus-visible, .page [tabindex]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+.head { margin-bottom: 18px; }
+.head h1 { font-size: 28px; font-weight: 500; letter-spacing: -.01em; }
+.head p { margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+/* ---- Deux tableaux côte à côte ---- */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.panel { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: 0 8px 24px rgba(31, 36, 35, .05); }
+.panelHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 42px; margin-bottom: 12px; }
+.panelTitle { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+.count { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--teal-l); color: var(--teal-ink); font-size: 12px; font-weight: 600; }
+.notice { min-height: 20px; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--teal-ink); }
+
+/* ---- Tableaux : 4 lignes visibles, défilement vertical et horizontal ---- */
+.tableWrap { --th-h: 36px; --row-h: 48px; max-height: calc(var(--th-h) + 4 * var(--row-h) + 2px); overflow: auto; border: 1px solid var(--line); border-radius: 10px; scrollbar-width: thin; scrollbar-color: #cfd5d3 transparent; }
+.table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.table th { position: sticky; top: 0; z-index: 1; height: var(--th-h); padding: 0 14px; background: var(--soft); border-bottom: 1px solid var(--line); text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.table td { height: var(--row-h); padding: 0 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover td { background: #fafbfa; }
+
+.nameCell { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
+.avatar { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--teal-l); color: var(--teal-ink); font-size: 11px; font-weight: 600; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.badgeAdmin { background: var(--dark); color: #fff; }
+.badgeUser { background: var(--teal-l); color: var(--teal-ink); }
+
+/* ---- Boutons ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .15s; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btnPrimary { background: var(--dark); color: #fff; }
+.btnPrimary:hover:not(:disabled) { background: #000; }
+.btnGhost { border: 1px solid #d9dedc; background: #fff; color: var(--ink); }
+.btnGhost:hover:not(:disabled) { background: var(--soft); }
+.iconBtn { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--ink); cursor: pointer; }
+.iconBtn:hover:not(:disabled) { background: var(--soft); }
+
+/* ---- Fenêtre modale (élément <dialog> natif) ---- */
+.dialog { width: min(440px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgba(31, 36, 35, .3); }
+.dialog::backdrop { background: rgba(31, 36, 35, .45); }
+.dialogBody { display: flex; flex-direction: column; gap: 16px; padding: 22px; }
+.dialogHead { display: flex; justify-content: space-between; align-items: center; }
+.dialogHead h2 { font-size: 18px; font-weight: 600; }
+.dialogActions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* ---- Champs ---- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12.5px; font-weight: 500; }
+.input, .select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #d9dedc; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; }
+.input::placeholder { color: #b2b8b6; }
+.input:focus, .select:focus { outline: 2px solid var(--teal); outline-offset: 0; border-color: var(--teal); }
+.input[aria-invalid="true"], .select[aria-invalid="true"] { border-color: var(--red); }
+.select { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b9290' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.error { font-size: 12px; color: var(--red); }
+.submitError { padding: 10px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: 13px; }
+
+/* ---- Responsive ---- */
+@media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .panelHead .btn { width: 100%; } }
